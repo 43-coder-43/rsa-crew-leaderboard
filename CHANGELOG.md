@@ -1,3 +1,10 @@
+## V2.10.4 — Complete existing cinematic artwork remaster
+- All 25 existing cinematic designs (15 base themes including Tokyo Escape, plus 10 additional Going Dark variants) support Original, UHD 3600 × 2400, Premium 5400 × 3600 and Maximum 7200 × 4800 artwork. Tokyo assets unchanged.
+- Matched original PNGs against embedded previews; Lanczos upscale and restrained unsharp mask, high-quality JPEG. Not native higher-resolution detail. No redesign or theme reordering.
+- High-resolution artwork loads only during export. Remaining 23 procedural themes retain native vector rendering; no new artwork added.
+- Export uses canvas.toBlob where available to reduce memory overhead, and rejects stale exports when settings change. Existing presets and database behavior retained. No SQL changes.
+- Deploy index.html and artwork folder together.
+
 ## V2.10.3 — Tokyo Escape remaster pilot
 - Original Tokyo Escape composition preserved; approved 3600, 5400 and 7200 pixel-wide upscaled JPEG assets loaded on export only.
 - Independent artwork quality selector defaults to UHD; other themes retain original artwork pending remaster.
