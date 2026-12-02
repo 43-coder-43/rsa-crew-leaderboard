@@ -1,3 +1,10 @@
+## V2.10.5 — Cinematic collection expansion
+
+- Added ten text-free cinematic backgrounds: Classic Ops, Steel Legion, The Forge, The Conquest, Anniversary, Winter War, New Order, Day of Reckoning, The Heat and Elite of the Elite.
+- Added 30 upscaled JPEG assets (3600×2400, 5400×3600, 7200×4800). Four wide originals resized to certificate aspect ratio.
+- 25 base cinematic themes, 35 selectable cinematic designs, 105 remastered asset references. Existing assets retained. No SQL changes.
+- Live browser export testing pending.
+
 ## V2.10.4 — Complete existing cinematic artwork remaster
 - All 25 existing cinematic designs (15 base themes including Tokyo Escape, plus 10 additional Going Dark variants) support Original, UHD 3600 × 2400, Premium 5400 × 3600 and Maximum 7200 × 4800 artwork. Tokyo assets unchanged.
 - Matched original PNGs against embedded previews; Lanczos upscale and restrained unsharp mask, high-quality JPEG. Not native higher-resolution detail. No redesign or theme reordering.
