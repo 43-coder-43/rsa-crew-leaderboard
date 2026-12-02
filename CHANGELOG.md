@@ -1,3 +1,9 @@
+## V2.10.6 — Final collection
+
+- Added final 13 themes and 39 upscaled JPEG assets. 38 base themes, 48 designs, 144 artwork references.
+- World Class, Ultimate Frontier, Reawakening and Veiled Uprising use cropped concept-sheet sources; lower native detail. Other sources are individual artwork.
+- Existing assets retained; no SQL changes. Live export testing pending.
+
 ## V2.10.5 — Cinematic collection expansion
 
 - Added ten text-free cinematic backgrounds: Classic Ops, Steel Legion, The Forge, The Conquest, Anniversary, Winter War, New Order, Day of Reckoning, The Heat and Elite of the Elite.
