@@ -1,3 +1,11 @@
+## V2.11.0-B6 — Frontend release candidate (2026-12-02)
+
+- Added SAST late-entry routing, manager reasons and CM review inbox; normal results retain existing 36-hour correction workflow.
+- Added season date creation/editing, BR 50 / MP 100 input limits, 600 changed-record limit and partial-failure reporting.
+- Existing certificate code and artwork references unchanged. Keep deployed artwork directory.
+- Mixed submissions use separate RPCs and are not atomic. Season date edit checks existing results client-side; concurrent database protection remains outstanding. Client clock is advisory; server enforcement must be activated after live tests.
+- B5 trigger installation verified by CM; B6 does not modify SQL. Isolated JavaScript checks only; live role, RLS and browser regression tests pending.
+
 ## V2.10.6 — Final collection
 
 - Added final 13 themes and 39 upscaled JPEG assets. 38 base themes, 48 designs, 144 artwork references.
