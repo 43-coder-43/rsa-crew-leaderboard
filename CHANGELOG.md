@@ -1,3 +1,31 @@
+## V2.11.2-UI — Advanced appearance (2026-12-03)
+
+- CM-only shared controls for main panel transparency (0–100%, default 22%), background placement (centre/top/bottom/custom X/Y), background blur (0–20 px) and optional podium rank-change animation.
+- Immediate local slider preview; shared save uses existing owner-only RLS. Background opacity remains independent. Existing media is reused during slider changes; image and video supported. No background means main panels retain their normal solid style. Elite Arena media header uses the same transparency as other main panels.
+- Podium animates changed slots only on a subsequent update in the same season/mode; no initial animation or score-only animation. Honors reduced-motion preference. Existing sorting/tie logic unchanged.
+- Requires UI2 SQL migration before deploying for shared persistence; existing theme, layout, background URL and opacity remain unchanged. Migration adds bounded columns and restricted authenticated column grants. No match/season/player changes.
+- Certificate Studio source and references unchanged. Live Supabase and native Safari verification pending. Security audit remains paused at B7.4; this is a visual upgrade, not the planned performance or concurrency release.
+
+## V2.11.1-UI.1 — Layout compatibility (2026-12-02)
+
+- Expanded clan_settings_layout_check to allow command-center and elite-arena, retaining the original five identifiers. CM confirmed saving works.
+
+## V2.11.1-UI — Layout polish (2026-12-02)
+
+- Added Command Center: desktop split leaderboard, ordered podium list, two-column administrative workspace and responsive stacked mobile layout.
+- Added Elite Arena: cinematic hero, competition stage podium, integrated statistics and spacious modular admin workspace.
+- Polished all five existing layouts: consistent controls, dropdown chevrons, focus states, spacing, table typography and collapsible management/approval sections.
+- All seven layouts use existing CM-only shared appearance save and preview; existing color themes and background media remain independent. Unknown layout values fall back to Classic.
+- Kept certificate renderer and artwork references byte-for-byte unchanged. No SQL changes; live save depends on existing database layout-value constraints and must be checked after deployment.
+- Security audit paused at B7.3; B7.4 is next. This UI release does not complete the separate planned concurrency upgrade.
+
+## V2.11.0 — B6 deployment and B7.1–B7.3 audit checkpoint (2026-12-02)
+
+- CM reported all 24 live frontend regression checks passed. Late-entry database trigger enabled and verified; all nine match-result triggers enabled.
+- Anonymous table-grant audit matched expectations; manager read isolation simulation and three CM-only approval authorisation checks passed.
+- B7.2-G: added CM-only season date column permissions via existing RLS, and season date validation trigger. Verified both seasons and all 38 match records preserved.
+- B7.3: 13 check constraints validated, approval score trigger enabled, no invalid existing scores. Isolated adversarial write and concurrency tests remain outstanding.
+
 ## V2.11.0-B6 — Frontend release candidate (2026-12-02)
 
 - Added SAST late-entry routing, manager reasons and CM review inbox; normal results retain existing 36-hour correction workflow.
