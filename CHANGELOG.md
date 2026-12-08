@@ -1,17 +1,9 @@
 # Ʀsƛ Crēw — Changelog
 
-**Current stable production release:** V2.11.5-WB (CM-confirmed loading, archive controls and certificates work)  
+**Current stable production release:** V2.11.1-UI.1 (website footer: `Ver. 2.11.1-UI`)  
 **Last updated:** 2026-12-08 (SAST)  
-**Prepared release candidate:** V2.11.6-PS (deployment and live verification pending)  
+**Prepared release candidate:** V2.11.4-WB (database migration and live verification pending)  
 **Security audit checkpoint:** B7.3 configuration review complete; resume at B7.4.
-
-## V2.11.6-PS — Compact recent game insights (2026-12-08) — RELEASE CANDIDATE
-- Public standings rows expand to show up to three recorded games, newest match date and match number first, with individual kills and combined kills. No average or best-match metric in the disclosure; existing standings columns unchanged.
-- One row open at a time, collapsed initially. Row click and keyboard-accessible player-name button; disclosure survives same-period refresh but closes on season/mode/week/board or authentication scope changes. Zero-kill games are included; no fabricated games for players with fewer than three records.
-- Weekly details are limited to the selected Monday–Friday period, season details to the selected season and mode. Uses existing in-memory result rows only; no SQL, extra API calls, new dependencies or certificate module changes. Existing private archive protections retained.
-- V2.11.5-WB is the confirmed stable baseline: CM reported phone/iPad loading restored, archive visibility controls working and certificate functionality good. Native device testing of this new candidate remains outstanding.
-- Checks: JavaScript syntax and isolated Chromium tests passed using mocked Supabase data: newest-three sorting, zero kills, one/zero records, single expansion, keyboard activation, week/mode/view switching, same-scope re-render, frontend archive filtering, zero added requests, 21 layout/viewport combinations (375/768/1440 px), no uncaught browser errors. No production network calls or writes. Native Safari and live integration remain untested.
-- Deploy only `index.html` and `CHANGELOG.md`; retain `certificate-studio-v2115.js`, artwork and backgrounds. Rollback point V2.11.5-WB. Security audit remains at B7.4.
 
 ## V2.11.5-WB — Public loading performance hotfix (2026-12-08)
 - Incident: CM reported slow iPad and phone loading after V2.11.4-WB; desktop remained responsive. Exact network/device cause not established.
