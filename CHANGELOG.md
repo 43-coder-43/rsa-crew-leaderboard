@@ -5,6 +5,15 @@
 **Prepared release candidate:** V2.11.4-WB (database migration and live verification pending)  
 **Security audit checkpoint:** B7.3 configuration review complete; resume at B7.4.
 
+## V2.11.5-WB — Public loading performance hotfix (2026-12-08)
+- Incident: CM reported slow iPad and phone loading after V2.11.4-WB; desktop remained responsive. Exact network/device cause not established.
+- Confirmed source bottleneck: the 30.77 MB startup HTML contained 48 embedded certificate artworks and 8 crown images, instantiated before initial leaderboard authentication/loading.
+- Moved the certificate implementation and all original embedded art, byte-for-byte, into `certificate-studio-v2115.js`. The module loads only when the CM explicitly clicks Load awards, not during public or admin startup. Initial HTML reduced to 71,403 bytes (~99.77% smaller before transfer compression).
+- Automatic public refresh now schedules the next poll after the previous poll finishes, with initial polling scheduled after initial authentication/loading. Manual refresh may still overlap other operations.
+- Retained Monday–Friday weekly board, compact week labels, no future weeks, archive visibility controls, all seven layouts, existing artwork paths and existing security workflows. No new SQL or database writes. Existing archive visibility SQL must remain installed.
+- Deployment: replace `index.html` and `CHANGELOG.md`, and add `certificate-studio-v2115.js` next to them. Keep the existing `artwork/` directory and background media.
+- Checks: JavaScript syntax passed for both scripts; certificate code and embedded asset bytes preserved; isolated Node loader simulation passed (public guard, lazy request, failure/retry, successful dispatch, no duplicate module load). Chromium navigation blocked by environment policy; live browser, Supabase, iPad and phone tests outstanding. First certificate request still downloads the original large module; network fetch errors may have independent causes.
+
 ## V2.11.4-WB — Weekday competition & archive visibility (2026-12-08) — RELEASE CANDIDATE
 
 - Simplifies week labels to `S1 | W1`, `S1 | W2`, etc. Numeric season names determine the season number; otherwise uses the season ID. Removes the explanatory line on normal weekly views; loading and error messages remain.
