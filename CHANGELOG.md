@@ -1,9 +1,20 @@
 # Ʀsƛ Crēw — Changelog
 
 **Current stable production release:** V2.11.1-UI.1 (website footer: `Ver. 2.11.1-UI`)  
-**Last updated:** 2026-12-07 (SAST)  
-**Prepared release candidate:** V2.11.3-WB (pending production deployment and live verification)  
+**Last updated:** 2026-12-08 (SAST)  
+**Prepared release candidate:** V2.11.4-WB (database migration and live verification pending)  
 **Security audit checkpoint:** B7.3 configuration review complete; resume at B7.4.
+
+## V2.11.4-WB — Weekday competition & archive visibility (2026-12-08) — RELEASE CANDIDATE
+
+- Simplifies week labels to `S1 | W1`, `S1 | W2`, etc. Numeric season names determine the season number; otherwise uses the season ID. Removes the explanatory line on normal weekly views; loading and error messages remain.
+- Weekly competition now covers Monday–Friday in SAST, clipped to the season dates. Only current and previously started weeks are offered. Saturday/Sunday retain the latest started week until Monday; future weeks are not selectable. For Season 01, the intervals are 1–4, 7–11, 14–18, 21–25 and 28–31 December 2026.
+- Weekend records, if any, remain in season standings and administrative history, but are excluded from weekly scores. This is a weekly reporting change, not a new database restriction on recording weekend results. Existing records are not modified or deleted.
+- Adds `archive_public` to seasons, default false. Active seasons remain visible; archived seasons are private by default and the CM can explicitly publish or hide them in Manage seasons. Archive/restore transitions reset the flag. CM retains access to private archives including Certificate Studio; visitors and managers see active or published seasons in their season selector.
+- Companion migration `archive-visibility.sql` restricts season SELECT and adds a restrictive match-result SELECT policy so direct anonymous and non-CM table reads cannot bypass the selector. Existing CM-only season management policy controls updates. This change does not redesign historical approval RPCs, which require separate security review; managers retain access to their own existing approval history.
+- Clears selected private season and stale standings on authentication transition; frontend filtering also hides private archives from non-CM roles. No new artwork, dependencies, or weekly-switch network requests. Preserves original certificate code and embedded artwork byte-for-byte.
+- JavaScript syntax validation passed. 11 extracted weekly-function checks and 6 mocked archive-control checks passed (17 total). Browser navigation was blocked by the isolated browser environment, so no full-browser pass is claimed. PostgreSQL migration and actual RLS enforcement have not been executed or verified; live mobile/desktop and CM/manager tests are required before production sign-off.
+- Apply SQL before replacing the frontend; use the existing V2.11.3-WB as frontend rollback point. Database visibility changes remain until explicitly reverted. No production writes performed during development. Main security audit remains paused at B7.4.
 
 ## V2.11.3-WB — Weekly leaderboard (2026-12-07) — RELEASE CANDIDATE
 
