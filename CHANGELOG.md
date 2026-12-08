@@ -1,3 +1,84 @@
+# Ʀsƛ Crēw — Changelog
+
+**Current stable production release:** V2.11.1-UI.1 (website footer: `Ver. 2.11.1-UI`)  
+**Last updated:** 2026-12-07 (SAST)  
+**Prepared release candidate:** V2.11.3-WB (pending production deployment and live verification)  
+**Security audit checkpoint:** B7.3 configuration review complete; resume at B7.4.
+
+## V2.11.3-WB — Weekly leaderboard (2026-12-07) — RELEASE CANDIDATE
+
+- Built from the restored V2.11.1-UI frontend; retains UI.1 database compatibility and all earlier production security changes. Does not reintroduce the reverted UI2 appearance features.
+- Adds a Season / Weekly leaderboard switch, a competition-week selector, weekly kills and participating-player counts, podium and rankings with kills, games, average and personal best. The seasonal view remains the initial view.
+- Weeks run Monday–Sunday in Africa/Johannesburg time; first and last weeks are clipped to configured season dates. The current week is selected by default when opening the weekly board, with automatic rollover on subsequent renders/refreshes while following the current week. A historical selection is retained during same-season refreshes and switching views. Completed seasons default to their last week; future seasons to their first week.
+- Week 01 of Season 01 is 1–6 December; Week 02 is 7–13 December; Week 03 is 14–20 December; Week 04 is 21–27 December; Week 05 is 28–31 December.
+- Uses already-loaded season/mode match records and their stored `match_date`; no new database requests for changing board or week, no duplicate manager entries, no SQL or new dependencies. BR and MP remain independent. Pending approvals are not included; newly recorded or approved changes are reflected on subsequent data refresh.
+- Only players with at least one recorded match in the selected week appear in weekly standings, including zero-kill matches and archived players with qualifying results. Weekly equal-kill ties are ordered by username and displayed as sequential ranks to match the podium; existing seasonal ranking conventions are unchanged. Past weekly standings are live recalculations, not frozen awards.
+- For historical seasons without configured dates, the range is inferred from the earliest/latest recorded match date for the selected mode and clearly labelled; no results means no inferred weeks. Excessively long date ranges (over 36,600 days) display a validation message.
+- Full-season data remains intact for admin history, daily tracker and Certificate Studio. Certificate code and embedded artwork preserved byte-for-byte; all seven layouts and existing appearance settings retained.
+- Added 6,809 bytes to the stable HTML (~6.7 KiB); original large embedded artwork is unchanged. No new graphics or animation features. This is not the deferred performance refactor.
+- JavaScript syntax check passed. Isolated Chromium tests with a mocked Supabase client: 20/20 checkpoints passed, including clipped weeks, SAST midnight rollover, ties, zero-kill participants, archived players, empty weeks, historical selection, separate modes, refresh changes, full-season admin history, daily tracker, no extra view-switch requests, and seven layouts at 390/820/1280px (21 combinations). No uncaught browser errors during those checks.
+- Production deployment, real Supabase integration and native mobile/iPad Safari performance remain unverified. No production data modified. Retain the previous stable frontend as rollback point. Security audit remains paused at B7.4.
+
+---
+
+## 2026-12-03 — Production rollback to V2.11.1-UI.1
+
+### Incident and recovery
+- V2.11.2-UI introduced advanced appearance controls. After deployment, the CM reported slow mobile responsiveness, a `TypeError: Failed to fetch` message on mobile, and indefinite loading on iPad; desktop remained functional.
+- The initial revert targeted `fd31f7d` (the premium layout upgrade) and encountered an `index.html` conflict. The unfinished revert was aborted; the working tree was confirmed clean before continuing.
+- Verified that the parent of advanced appearance commit `3c5785d` contained `Ver. 2.11.1-UI`.
+- Reverted `3c5785d` with `git revert --no-edit 3c5785d`, creating rollback commit `45df634`. The revert changed two files, completed without conflicts, and preserved Git history. No force-push or database reset was used.
+- Following publication, the CM confirmed the website loads well again. This supports an association with the advanced appearance release; the exact performance or network failure mechanism has not been established. No independent post-rollback benchmark or full cross-device regression suite was recorded.
+
+### Removed from the active frontend
+- Independent main-panel transparency control.
+- Background positioning presets and custom X/Y position controls.
+- Background blur slider (0–20 px).
+- Podium rank-change animations and their toggle.
+
+### Retained in production
+- Seven layouts, including Command Center and Elite Arena, six color themes, polished buttons/dropdowns and the existing background image/video URL and opacity controls.
+- Existing background image, BR/MP standings, player and season management, CM/manager roles, approval workflows, Certificate Studio (48 designs and 144 HD artwork references), and earlier security patches.
+- UI.1 database layout compatibility constraint allowing all seven layout identifiers.
+- The UI2 SQL migration was applied successfully before deployment and deliberately **not reverted**. Its six added columns (`panel_transparency`, `background_position`, `background_x`, `background_y`, `background_blur`, `podium_animations`), associated constraints and column grants remain in Supabase. The restored frontend does not use these settings; CM-only RLS remains in place. No additional SQL is required for this rollback.
+
+### Next planned work (not implemented)
+- Freeze nonessential visual changes; retain the known-good frontend.
+- Investigate frontend payload size, certificate lazy loading, background rendering and mobile/network reliability in isolation before another production release.
+- Resume security audit at B7.4 (duplicate match submission protection); isolated adversarial writes, concurrency tests and restore testing remain outstanding.
+
+---
+
+## V2.11.2-UI — Advanced appearance (2026-12-03) — REVERTED
+
+**Historical release only:** frontend withdrawn on 2026-12-03; its SQL migration remains installed. See rollback entry above.
+
+- CM-only shared controls for main panel transparency (0–100%, default 22%), background placement (centre/top/bottom/custom X/Y), background blur (0–20 px) and optional podium rank-change animation.
+- Immediate local slider preview; shared save uses existing owner-only RLS. Background opacity remains independent. Existing media is reused during slider changes; image and video supported. No background means main panels retain their normal solid style. Elite Arena media header uses the same transparency as other main panels.
+- Podium animates changed slots only on a subsequent update in the same season/mode; no initial animation or score-only animation. Honors reduced-motion preference. Existing sorting/tie logic unchanged.
+- Requires UI2 SQL migration before deploying for shared persistence; existing theme, layout, background URL and opacity remain unchanged. Migration adds bounded columns and restricted authenticated column grants. No match/season/player changes.
+- Certificate Studio source and references unchanged. Live Supabase and native Safari verification pending. Security audit remains paused at B7.4; this is a visual upgrade, not the planned performance or concurrency release.
+
+## V2.11.1-UI.1 — Layout compatibility (2026-12-02)
+
+- Expanded clan_settings_layout_check to allow command-center and elite-arena, retaining the original five identifiers. CM confirmed saving works.
+
+## V2.11.1-UI — Layout polish (2026-12-02)
+
+- Added Command Center: desktop split leaderboard, ordered podium list, two-column administrative workspace and responsive stacked mobile layout.
+- Added Elite Arena: cinematic hero, competition stage podium, integrated statistics and spacious modular admin workspace.
+- Polished all five existing layouts: consistent controls, dropdown chevrons, focus states, spacing, table typography and collapsible management/approval sections.
+- All seven layouts use existing CM-only shared appearance save and preview; existing color themes and background media remain independent. Unknown layout values fall back to Classic.
+- Kept certificate renderer and artwork references byte-for-byte unchanged. No SQL changes; live save depends on existing database layout-value constraints and must be checked after deployment.
+- Security audit paused at B7.3; B7.4 is next. This UI release does not complete the separate planned concurrency upgrade.
+
+## V2.11.0 — B6 deployment and B7.1–B7.3 audit checkpoint (2026-12-02)
+
+- CM reported all 24 live frontend regression checks passed. Late-entry database trigger enabled and verified; all nine match-result triggers enabled.
+- Anonymous table-grant audit matched expectations; manager read isolation simulation and three CM-only approval authorisation checks passed.
+- B7.2-G: added CM-only season date column permissions via existing RLS, and season date validation trigger. Verified both seasons and all 38 match records preserved.
+- B7.3: 13 check constraints validated, approval score trigger enabled, no invalid existing scores. Isolated adversarial write and concurrency tests remain outstanding.
+
 ## V2.11.0-B6 — Frontend release candidate (2026-12-02)
 
 - Added SAST late-entry routing, manager reasons and CM review inbox; normal results retain existing 36-hour correction workflow.
