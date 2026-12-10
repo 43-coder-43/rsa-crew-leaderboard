@@ -1,9 +1,33 @@
 # Ʀsƛ Crēw — Changelog
 
-**Current stable production release:** V2.11.1-UI.1 (website footer: `Ver. 2.11.1-UI`)  
-**Last updated:** 2026-12-08 (SAST)  
-**Prepared release candidate:** V2.11.4-WB (database migration and live verification pending)  
+**Current stable production release:** V2.11.5-WB (CM-confirmed loading, archive controls and certificates work)  
+**Last updated:** 2026-12-10 (SAST)  
+**Prepared release candidate:** V2.11.8-SORT (based on V2.11.7-PS Lite; live device performance verification pending)  
 **Security audit checkpoint:** B7.3 configuration review complete; resume at B7.4.
+
+## V2.11.8-SORT — Sortable public standings (2026-12-10) — RELEASE CANDIDATE
+- All six public standings columns (Rank, Player, Kills, Games, Avg., Best) are clickable, keyboard-accessible sort controls with direction arrows and aria-sort state. Click again to reverse direction. Names/rank start ascending when selected; score metrics start descending. Default official rank order is preserved on initial page load.
+- Sorting changes the display order only. Official ranks, ties, top-three highlighting, podium, season awards and totals are unchanged. Average sorts by displayed one-decimal value, with unplayed players last in both directions. Equal values retain official order. Selection persists during refresh and view/mode changes within the open page; reload resets to official order. Expanded player details close on sorting and remain available on demand.
+- Applies to both weekly and seasonal standings using existing in-memory data. No additional API requests, SQL, libraries, certificate module changes or background changes. No row filtering/search added. Initial HTML: 77,699 bytes (+3,332 bytes from PS Lite); default display requires no extra sorting pass and official rank assignment is linear.
+- Tests: Node syntax validation and isolated Chromium with simulated Supabase passed all six columns in both directions, season ties, missing average handling, official rank/podium preservation, player insight expansion, no extra query calls on sort or weekly switch, weekly/mode separation, sort retention on manual refresh, 21 layout/viewport checks at 375/768/1440 px, and no uncaught JS errors. Native Safari/Android, live Supabase and device performance are not independently verified. No production writes.
+- Deploy only index.html and CHANGELOG.md; keep certificate-studio-v2115.js, artwork and backgrounds unchanged. V2.11.5-WB remains the last explicitly confirmed stable baseline; test PS Lite and sorting on physical devices before sign-off. Security audit remains paused at B7.4.
+
+## V2.11.7-PS Lite — On-demand recent games (2026-12-09) — RELEASE CANDIDATE
+- Built directly from V2.11.5-WB, the restored working baseline, rather than the reverted player-insights implementation. User confirmed the rollback resolved phone slowness; exact cause of the previous regression remains unverified.
+- One delegated click listener on the standings table replaces per-row handlers; a small accessible player-name button supports keyboard activation. No recent-match processing during initial render or refresh, beyond keeping a reference to the already-visible match rows. One detail row is created on demand, with no animation, no per-match cards, and no forced focus restoration.
+- Click/tap any player row to show up to three latest recorded games by match date and match number, newest first, and combined kills. No average or best-match values in the disclosure. Zero-kill games are included. One row open at a time; closes when the board rerenders, including automatic refresh, mode/season/week changes. Weekly and seasonal scope remain separate.
+- HTML 74,367 bytes, 2,964 bytes above V2.11.5-WB and 1,421 bytes below the reverted V2.11.6-PS. No SQL, new libraries, extra API requests or changes to certificate loading, appearance, security or refresh scheduling. Shared infrastructure/network bottlenecks have not been addressed in this targeted release.
+- Checks: Node syntax validation and isolated Chromium with simulated Supabase records passed (initial loading, private season filtering, newest-three order, zero-kill and zero/one-game cases, touch and keyboard, one expanded panel, weekly/season/mode separation, refresh collapse, unchanged query count during interactions, 21 layout/viewport combinations at 375/768/1440 px without page overflow, no external requests or uncaught browser errors). Native iPad/iPhone/Android and live Supabase performance remain unverified.
+- Deploy only index.html and CHANGELOG.md; keep certificate-studio-v2115.js, artwork and backgrounds unchanged. Prefer a separate preview branch before replacing main; rollback target V2.11.5-WB. Security audit remains paused at B7.4.
+
+## V2.11.6-PS — Compact recent game insights (2026-12-08) — ROLLED BACK
+- Deployment initially passed user checks; later reported severe phone loading delays. Reverted to V2.11.5-WB; user confirmed PS was responsible in the rollback comparison. Root cause not independently profiled. Do not deploy this version.
+- Public standings rows expand to show up to three recorded games, newest match date and match number first, with individual kills and combined kills. No average or best-match metric in the disclosure; existing standings columns unchanged.
+- One row open at a time, collapsed initially. Row click and keyboard-accessible player-name button; disclosure survives same-period refresh but closes on season/mode/week/board or authentication scope changes. Zero-kill games are included; no fabricated games for players with fewer than three records.
+- Weekly details are limited to the selected Monday–Friday period, season details to the selected season and mode. Uses existing in-memory result rows only; no SQL, extra API calls, new dependencies or certificate module changes. Existing private archive protections retained.
+- V2.11.5-WB is the confirmed stable baseline: CM reported phone/iPad loading restored, archive visibility controls working and certificate functionality good. Native device testing of this new candidate remains outstanding.
+- Checks: JavaScript syntax and isolated Chromium tests passed using mocked Supabase data: newest-three sorting, zero kills, one/zero records, single expansion, keyboard activation, week/mode/view switching, same-scope re-render, frontend archive filtering, zero added requests, 21 layout/viewport combinations (375/768/1440 px), no uncaught browser errors. No production network calls or writes. Native Safari and live integration remain untested.
+- Deploy only `index.html` and `CHANGELOG.md`; retain `certificate-studio-v2115.js`, artwork and backgrounds. Rollback point V2.11.5-WB. Security audit remains at B7.4.
 
 ## V2.11.5-WB — Public loading performance hotfix (2026-12-08)
 - Incident: CM reported slow iPad and phone loading after V2.11.4-WB; desktop remained responsive. Exact network/device cause not established.
